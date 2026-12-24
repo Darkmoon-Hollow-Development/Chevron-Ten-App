@@ -19,3 +19,10 @@ app/alpha/
 app/release/
 *.apk
 *.aab
+
+# Kotlin Multiplatform / iPhone build output
+.kotlin/
+iosApp/iosApp.xcodeproj/
+iosApp/build/
+*.xcarchive
+xcuserdata/

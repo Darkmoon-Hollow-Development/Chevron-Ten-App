@@ -6,7 +6,7 @@ name: Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, multiplatform]
   pull_request:
 
 jobs:

@@ -1,0 +1,68 @@
+# Builds the iPhone app on GitHub's Mac machines (no Mac needed on your side).
+#
+# Every push to main: download "chevron-ten-ios-ipa" from the run's Artifacts.
+# Version tags (v1.2.0): the .ipa is also attached to that GitHub Release.
+#
+# The .ipa is unsigned. Testers install it with Sideloadly or AltStore on Windows/Mac using
+# their own Apple ID (free Apple IDs: the install lasts 7 days, then install it again).
+# With a paid Apple Developer account this can later publish to TestFlight instead.
+name: iOS
+
+on:
+  push:
+    branches: [main, multiplatform]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Read the version
+        run: |
+          echo "VERSION=$(grep '^VERSION_NAME=' version.properties | cut -d= -f2 | tr -d '\r')" >> "$GITHUB_ENV"
+          echo "CODE=$(grep '^VERSION_CODE=' version.properties | cut -d= -f2 | tr -d '\r')" >> "$GITHUB_ENV"
+
+      - name: Make the Xcode project
+        run: |
+          brew install xcodegen
+          cd iosApp && xcodegen generate
+
+      - name: Build the app
+        run: |
+          chmod +x gradlew
+          xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/ChevronTen.xcarchive" \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$CODE" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            archive | tail -200
+
+      - name: Package the .ipa
+        run: |
+          mkdir -p dist/Payload
+          cp -R "$RUNNER_TEMP/ChevronTen.xcarchive/Products/Applications/ChevronTen.app" dist/Payload/
+          cd dist && zip -qry "ChevronTen-$VERSION-ios.ipa" Payload && rm -rf Payload && ls -la
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chevron-ten-ios-ipa
+          path: dist/*.ipa
+          retention-days: 30
+
+      - name: Attach to the GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.ipa
