@@ -1,0 +1,4 @@
+<resources>
+    <!-- Alpha builds show a different name so they're easy to tell apart from the Play version -->
+    <string name="app_name">Chevron Ten Alpha</string>
+</resources>

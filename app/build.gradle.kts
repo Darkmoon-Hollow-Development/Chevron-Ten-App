@@ -46,6 +46,15 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
+        // Alpha: a release-speed test build that installs next to the Play version as "Chevron Ten Alpha".
+        // Signed with your upload key when one is set up, otherwise with this PC's debug key.
+        create("alpha") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".alpha"
+            versionNameSuffix = "-alpha"
+            signingConfig = if (storePath != null) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
+            matchingFallbacks += listOf("release")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

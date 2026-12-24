@@ -1,4 +1,7 @@
 # Builds the app on every push and pull request, so a broken build shows up straight away.
+# Download the APKs from the run's Artifacts:
+#   chevron-ten-alpha-apk  "Chevron Ten Alpha", installs next to the Play version
+#   chevron-ten-debug-apk  debug build for testing
 name: Build
 
 on:
@@ -17,9 +20,33 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.14.3
-      - name: Build debug APK
-        run: gradle assembleDebug --stacktrace
+          gradle-version: 8.14.5
+
+      # With the signing secrets set, alpha builds use your upload key, so each new alpha
+      # installs over the last one. Without them, GitHub's throwaway debug key is used and
+      # testers have to uninstall the old alpha before installing a new one.
+      - name: Unpack the signing key (if set up)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.C10_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            echo "C10_KEYSTORE_PATH=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build debug and alpha APKs
+        env:
+          C10_KEYSTORE_PASSWORD: ${{ secrets.C10_KEYSTORE_PASSWORD }}
+          C10_KEY_ALIAS: ${{ secrets.C10_KEY_ALIAS }}
+          C10_KEY_PASSWORD: ${{ secrets.C10_KEY_PASSWORD }}
+        run: gradle assembleDebug assembleAlpha --stacktrace
+
+      - run: rm -f "$RUNNER_TEMP/upload.jks"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chevron-ten-alpha-apk
+          path: app/build/outputs/apk/alpha/*.apk
+          retention-days: 30
       - uses: actions/upload-artifact@v4
         with:
           name: chevron-ten-debug-apk
