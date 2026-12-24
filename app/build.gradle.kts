@@ -1,3 +1,4 @@
+import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -5,6 +6,15 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+
+// Version comes from version.properties at the project root
+val versionProps = Properties().apply { rootProject.file("version.properties").inputStream().use { load(it) } }
+
+// Release signing: keystore.properties on your PC, or environment variables on GitHub Actions.
+// Neither present? Release builds come out unsigned (fine for a test build, not for Play).
+val keyProps = Properties().apply { rootProject.file("keystore.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) } }
+fun signingValue(prop: String, env: String): String? = keyProps.getProperty(prop) ?: System.getenv(env)
+val storePath = signingValue("storeFile", "C10_KEYSTORE_PATH")
 
 android {
     namespace = "xyz.chevronten.app"
@@ -14,12 +24,24 @@ android {
         applicationId = "xyz.chevronten.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = versionProps.getProperty("VERSION_CODE").toInt()
+        versionName = versionProps.getProperty("VERSION_NAME")
+    }
+
+    signingConfigs {
+        if (storePath != null) {
+            create("release") {
+                storeFile = rootProject.file(storePath)
+                storePassword = signingValue("storePassword", "C10_KEYSTORE_PASSWORD")
+                keyAlias = signingValue("keyAlias", "C10_KEY_ALIAS")
+                keyPassword = signingValue("keyPassword", "C10_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
+            if (storePath != null) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

@@ -10,3 +10,7 @@ captures/
 *.jks
 *.keystore
 keystore.properties
+
+# Release builds
+dist/
+notes.md

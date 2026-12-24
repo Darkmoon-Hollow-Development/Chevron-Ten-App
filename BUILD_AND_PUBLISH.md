@@ -57,7 +57,7 @@ Google Play needs an `.aab` file signed with your **upload key**.
 3. Choose the **release** build variant and press **Create**.
 4. The file is saved at `app/release/app-release.aab`.
 
-For every update later: raise `versionCode` by 1 (and change `versionName`, for example `1.0.1`) in `app/build.gradle.kts`, then build a new signed bundle with the same key.
+For every update later, see **RELEASING.md**: the version lives in `version.properties`, and GitHub builds and publishes each signed release when you push a version tag.
 
 ## 3. Publish on Google Play
 
