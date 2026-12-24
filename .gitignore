@@ -14,3 +14,8 @@ keystore.properties
 # Release builds
 dist/
 notes.md
+# Signed builds from Android Studio
+app/alpha/
+app/release/
+*.apk
+*.aab
