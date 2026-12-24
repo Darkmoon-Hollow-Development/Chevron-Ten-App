@@ -1,0 +1,51 @@
+# The iPhone wrapper app. GitHub's Mac builds turn this into an Xcode project with XcodeGen
+# (`xcodegen generate` in this folder); on a Mac you can do the same and open iosApp.xcodeproj.
+name: iosApp
+options:
+  bundleIdPrefix: xyz.chevronten
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  iosApp:
+    type: application
+    platform: iOS
+    scheme:
+      testTargets: []
+    sources:
+      - path: iosApp
+    info:
+      path: iosApp/Info.plist
+      properties:
+        CFBundleDisplayName: Chevron Ten
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen:
+          UIColorName: AccentColor
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiresFullScreen: true
+        ITSAppUsesNonExemptEncryption: false
+        CADisableMinimumFrameDurationOnPhone: true
+        # Brings the app back after a Discord, Google or Microsoft sign-in in Safari
+        CFBundleURLTypes:
+          - CFBundleURLName: xyz.chevronten.app.auth
+            CFBundleURLSchemes: [chevronten]
+        LSApplicationQueriesSchemes: [discord, https]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: xyz.chevronten.app
+        PRODUCT_NAME: ChevronTen
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        FRAMEWORK_SEARCH_PATHS: "$(SRCROOT)/../app/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+        OTHER_LDFLAGS: ["$(inherited)", "-framework", "ComposeApp"]
+    preBuildScripts:
+      - name: Build the shared Kotlin code
+        basedOnDependencyAnalysis: false
+        script: |
+          cd "$SRCROOT/.."
+          ./gradlew :app:embedAndSignAppleFrameworkForXcode
