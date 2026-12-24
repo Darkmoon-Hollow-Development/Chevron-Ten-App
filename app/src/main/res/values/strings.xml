@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Chevron Ten</string>
+    <string name="channel_name">Notifications</string>
+    <string name="channel_desc">Replies, messages, ticket replies and whitelist decisions</string>
+</resources>

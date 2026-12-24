@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sign-in cookies stay on this device: they're never backed up or copied to a new phone -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="c10_cookies.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="c10_cookies.xml" />
+    </device-transfer>
+</data-extraction-rules>

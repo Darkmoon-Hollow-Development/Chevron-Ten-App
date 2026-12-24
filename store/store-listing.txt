@@ -1,0 +1,47 @@
+APP NAME (30 characters max)
+Chevron Ten
+
+SHORT DESCRIPTION (80 characters max)
+Server status, forum, messages and guides for the Chevron Ten Minecraft modpack.
+
+FULL DESCRIPTION (4000 characters max)
+The official app for Chevron Ten, the sci-fi Minecraft modpack that mixes alien transformations with Stargate travel and Create engineering.
+
+Check the server
+• See if the official server is online and how many players are on
+• Copy the server address in one tap
+• Apply for the whitelist and see when you're approved
+• Open the live map of the world
+
+Talk with the community
+• Read and reply to the forum, react to posts, quote replies and vote in polls
+• Send private messages to other players
+• Get a notification when someone replies, quotes you or messages you
+• Browse player profiles, screenshots and shared gate addresses
+
+Learn the pack
+• Read every guide in the wiki, from your first day to building your own Stargate
+• Search all 200+ mods in the pack
+• Read the release notes and known issues with workarounds
+• See the playtime leaderboard and upcoming events
+
+Get help
+• Open support tickets and chat with staff
+• Report bugs straight from your phone
+
+Sign in with your Chevron Ten account, or with Discord, Google or Microsoft. Microsoft sign-in links your real Minecraft name.
+
+Chevron Ten is a fan-made modpack and community. It isn't affiliated with or endorsed by Mojang, Microsoft or the owners of any franchise referenced by its mods.
+
+CATEGORY
+Social (or Entertainment)
+
+CONTACT
+Website: https://chevronten.xyz
+Email: (your support email, required by Google Play)
+
+PRIVACY POLICY
+https://chevronten.xyz/#privacy
+
+ACCOUNT DELETION URL
+https://chevronten.xyz/#delete-account
